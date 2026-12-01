@@ -1,15 +1,23 @@
 class Solution {
 public:
-    void sortColors(vector<int>& arr) {
-          int n = arr.size();
-
-    for(int i = 0; i < n-1; i++) {
-        for(int j = 0; j < n-i-1; j++) {
-
-            if(arr[j] > arr[j+1]) {
-                swap(arr[j], arr[j+1]);
+    void sortColors(vector<int>& nums) {
+        int n=nums.size();
+        int mid=0;
+        int low=0;
+        int high=n-1;
+        while(mid<=high){
+            if(nums[mid]==0){
+                swap(nums[mid],nums[low]);
+                mid++;
+                low++;
+            }
+            else if(nums[mid]==1){
+                mid++;
+            }
+            else{
+                swap(nums[mid],nums[high]);
+                high--;
             }
         }
-    }
     }
 };

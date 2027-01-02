@@ -9,7 +9,7 @@ public:
         while(r<n){
           mp[nums[r]]++;
           if(mp.size()>2){
-            while(mp.size()>2){
+            if(mp.size()>2){
                 mp[nums[l]]--;
                 if(mp[nums[l]]==0){
                 mp.erase(nums[l]);}
